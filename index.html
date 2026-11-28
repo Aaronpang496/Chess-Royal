@@ -8,29 +8,14 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <style>
   :root {
-    --bg: #0a0c10;
-    --bg-elev: #14171d;
-    --bg-card: #1a1e26;
-    --bg-hover: #222730;
-    --border: #2a2f3a;
-    --border-light: #3a4050;
-    --text: #f0f2f5;
-    --text-dim: #8b92a5;
-    --text-faint: #5a6175;
-    --accent: #5b8def;
-    --accent-2: #8b5cf6;
-    --accent-glow: rgba(91, 141, 239, 0.4);
-    --success: #10b981;
-    --warning: #f59e0b;
-    --danger: #ef4444;
-    --best: #06b6d4;
-    --board-light: #f0d9b5;
-    --board-dark: #b58863;
-    --board-highlight: #ffff4c;
-    --board-lastmove: rgba(155, 199, 0, 0.45);
-    --radius: 14px;
-    --radius-sm: 10px;
-    --radius-xs: 6px;
+    --bg: #0a0c10; --bg-elev: #14171d; --bg-card: #1a1e26; --bg-hover: #222730;
+    --border: #2a2f3a; --border-light: #3a4050;
+    --text: #f0f2f5; --text-dim: #8b92a5; --text-faint: #5a6175;
+    --accent: #5b8def; --accent-2: #8b5cf6; --accent-glow: rgba(91,141,239,0.4);
+    --success: #10b981; --warning: #f59e0b; --danger: #ef4444; --best: #06b6d4;
+    --board-light: #f0d9b5; --board-dark: #b58863;
+    --board-highlight: #ffff4c; --board-lastmove: rgba(155,199,0,0.45);
+    --radius: 14px; --radius-sm: 10px; --radius-xs: 6px;
     --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
     --shadow: 0 4px 20px rgba(0,0,0,0.5);
     --shadow-lg: 0 12px 48px rgba(0,0,0,0.7);
@@ -44,21 +29,17 @@
     user-select: none; -webkit-user-select: none;
     font-size: 14px; line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
   button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
   button { cursor: pointer; border: none; background: none; }
-
   #app { height: 100%; display: flex; flex-direction: column; }
 
-  /* ---------- TOP BAR ---------- */
   .topbar {
     height: 60px; padding: 0 20px;
     display: flex; align-items: center; justify-content: space-between;
     background: linear-gradient(180deg, var(--bg-elev) 0%, var(--bg) 100%);
     border-bottom: 1px solid var(--border);
-    flex-shrink: 0;
-    backdrop-filter: blur(10px);
+    flex-shrink: 0; backdrop-filter: blur(10px);
   }
   .logo { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 17px; letter-spacing: -0.3px; }
   .logo-mark {
@@ -78,22 +59,19 @@
   .icon-btn:hover { background: var(--bg-hover); color: var(--text); transform: translateY(-1px); }
   .icon-btn svg { width: 18px; height: 18px; }
 
-  /* ---------- SCREENS ---------- */
   .screen { flex: 1; display: none; overflow: hidden; }
   .screen.active { display: flex; flex-direction: column; }
 
-  /* ---------- HOME ---------- */
-  #home { align-items: center; justify-content: center; padding: 32px 24px; gap: 28px; }
+  #home { align-items: center; justify-content: center; padding: 32px 24px; gap: 28px; overflow-y: auto; }
   .home-hero { text-align: center; max-width: 480px; }
   .home-hero h1 {
     font-size: 36px; font-weight: 800; letter-spacing: -0.8px;
     background: linear-gradient(135deg, #fff 0%, #8b92a5 100%);
     -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent;
-    margin-bottom: 10px;
-    line-height: 1.2;
+    margin-bottom: 10px; line-height: 1.2;
   }
-  .home-hero p { color: var(--text-dim); font-size: 15px; font-weight: 400; }
+  .home-hero p { color: var(--text-dim); font-size: 15px; }
 
   .game-picker { display: flex; gap: 14px; width: 100%; max-width: 480px; }
   .game-card {
@@ -103,15 +81,8 @@
     transition: all var(--transition); cursor: pointer;
     position: relative; overflow: hidden;
   }
-  .game-card::before {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(135deg, transparent 0%, rgba(91,141,239,0.05) 100%);
-    opacity: 0; transition: opacity var(--transition);
-  }
-  .game-card:hover::before { opacity: 1; }
   .game-card:hover { transform: translateY(-3px); border-color: var(--border-light); }
   .game-card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
-  .game-card.selected::before { opacity: 1; }
   .game-card .icon {
     width: 64px; height: 64px; border-radius: 16px;
     background: var(--bg-elev); display: flex; align-items: center; justify-content: center;
@@ -151,12 +122,9 @@
     color: white; font-weight: 700; font-size: 16px;
     box-shadow: 0 6px 24px var(--accent-glow);
     transition: all var(--transition);
-    letter-spacing: 0.3px;
   }
   .start-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--accent-glow); }
-  .start-btn:active { transform: translateY(0); }
 
-  /* ---------- PLAYING ---------- */
   #playing { padding: 16px; gap: 12px; }
   .player-bar {
     display: flex; align-items: center; gap: 12px;
@@ -189,20 +157,10 @@
     flex: 1; display: flex; align-items: center; justify-content: center;
     position: relative; min-height: 0;
   }
-  .board {
-    position: relative; border-radius: 8px; overflow: hidden;
-    box-shadow: var(--shadow-lg);
-  }
-  .board.chess-board {
-    background: var(--board-dark);
-  }
-  .board.go-board {
-    background: linear-gradient(135deg, #e8c07a 0%, #d4a85c 100%);
-  }
-  .sq {
-    position: absolute; display: flex; align-items: center; justify-content: center;
-    transition: background 0.15s;
-  }
+  .board { position: relative; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-lg); }
+  .board.chess-board { background: var(--board-dark); }
+  .board.go-board { background: linear-gradient(135deg, #e8c07a 0%, #d4a85c 100%); }
+  .sq { position: absolute; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
   .sq.light { background: var(--board-light); }
   .sq.dark { background: var(--board-dark); }
   .sq.selected { background: var(--board-highlight) !important; }
@@ -215,23 +173,17 @@
   }
   .sq.selected .piece { transform: scale(1.1) translateY(-4px); }
 
-  .dot {
-    position: absolute; width: 32%; height: 32%;
-    border-radius: 50%; background: rgba(0,0,0,0.25);
-    pointer-events: none;
-  }
+  .dot { position: absolute; width: 32%; height: 32%; border-radius: 50%; pointer-events: none; }
   .sq.light .dot { background: rgba(0,0,0,0.25); }
   .sq.dark .dot { background: rgba(255,255,255,0.3); }
-  .dot.capture {
-    width: 94%; height: 94%; background: transparent;
-    border: 6px solid rgba(0,0,0,0.25);
-  }
+  .dot.capture { width: 94%; height: 94%; background: transparent; border: 6px solid rgba(0,0,0,0.25); }
   .sq.dark .dot.capture { border-color: rgba(255,255,255,0.3); }
 
   .go-stone {
     width: 92%; height: 92%; border-radius: 50%;
     box-shadow: inset -4px -5px 10px rgba(0,0,0,0.4), 2px 3px 6px rgba(0,0,0,0.6);
     animation: stoneDrop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
   }
   @keyframes stoneDrop {
     from { transform: scale(0.6) translateY(-10px); opacity: 0; }
@@ -239,6 +191,13 @@
   }
   .go-stone.black { background: radial-gradient(circle at 35% 30%, #5a5a5a, #0a0a0a 70%); }
   .go-stone.white { background: radial-gradient(circle at 35% 30%, #fff, #d0d0d0 70%); }
+  .go-stone.last-placed::after {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    width: 22%; height: 22%; border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 60, 60, 0.7);
+  }
+  .go-stone.white.last-placed::after { background: rgba(220, 40, 40, 0.8); }
 
   .thinking-indicator {
     position: absolute; top: 12px; right: 12px;
@@ -261,9 +220,7 @@
     30% { opacity: 1; transform: scale(1); }
   }
 
-  .game-controls {
-    display: flex; gap: 8px; justify-content: center;
-  }
+  .game-controls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
   .ctrl-btn {
     padding: 10px 18px; border-radius: var(--radius-sm);
     background: var(--bg-card); border: 1px solid var(--border);
@@ -275,8 +232,7 @@
   .ctrl-btn svg { width: 15px; height: 15px; }
   .ctrl-btn.danger:hover { border-color: var(--danger); color: var(--danger); }
 
-  /* ---------- GAME OVER ---------- */
-  #gameover { align-items: center; justify-content: center; padding: 32px 24px; gap: 24px; }
+  #gameover { align-items: center; justify-content: center; padding: 32px 24px; gap: 24px; overflow-y: auto; }
   .result-card {
     padding: 40px 32px; border-radius: var(--radius);
     background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-elev) 100%);
@@ -294,7 +250,7 @@
   }
   .result-title { font-size: 28px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.5px; }
   .result-sub { color: var(--text-dim); font-size: 15px; margin-bottom: 24px; }
-  .result-stats { display: flex; gap: 20px; justify-content: center; margin-bottom: 28px; }
+  .result-stats { display: flex; gap: 20px; justify-content: center; margin-bottom: 28px; flex-wrap: wrap; }
   .stat { text-align: center; }
   .stat-val { font-size: 24px; font-weight: 800; color: var(--accent); }
   .stat-lbl { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; }
@@ -307,7 +263,7 @@
     box-shadow: 0 4px 16px var(--accent-glow);
     transition: all var(--transition);
   }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px var(--accent-glow); }
+  .btn-primary:hover { transform: translateY(-2px); }
   .btn-secondary {
     padding: 16px; border-radius: var(--radius-sm);
     background: var(--bg-elev); border: 1px solid var(--border);
@@ -315,9 +271,8 @@
     display: flex; align-items: center; justify-content: center; gap: 10px;
     transition: all var(--transition);
   }
-  .btn-secondary:hover { background: var(--bg-hover); border-color: var(--border-light); }
+  .btn-secondary:hover { background: var(--bg-hover); }
 
-  /* ---------- REVIEW ---------- */
   #review { padding: 0; }
   .review-layout { flex: 1; display: flex; overflow: hidden; }
   .review-board-col {
@@ -332,8 +287,7 @@
   .eval-bar-wrap {
     width: 24px; height: 100%; background: #2a2f3a;
     border-radius: 6px; overflow: hidden; position: relative;
-    flex-shrink: 0;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+    flex-shrink: 0; box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
   }
   .eval-bar {
     position: absolute; bottom: 0; left: 0; right: 0;
@@ -344,7 +298,6 @@
     position: absolute; left: 50%; transform: translateX(-50%);
     font-size: 10px; font-weight: 800; padding: 3px 4px;
     border-radius: 4px; z-index: 2;
-    background: rgba(0,0,0,0.6);
   }
   .eval-text.top { top: 4px; color: white; }
   .eval-text.bottom { bottom: 4px; color: black; background: rgba(255,255,255,0.8); }
@@ -354,12 +307,9 @@
   .analysis-card {
     background: var(--bg-card); border: 1px solid var(--border);
     border-radius: var(--radius); padding: 18px;
-    flex-shrink: 0;
-    box-shadow: var(--shadow-sm);
+    flex-shrink: 0; box-shadow: var(--shadow-sm);
   }
-  .analysis-header {
-    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
-  }
+  .analysis-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
   .classification {
     padding: 6px 12px; border-radius: 20px;
     font-size: 11px; font-weight: 800; text-transform: uppercase;
@@ -372,10 +322,7 @@
   .class-blunder { background: rgba(239,68,68,0.15); color: var(--danger); }
   .class-book { background: rgba(139,146,165,0.15); color: var(--text-dim); }
   .move-san { font-size: 20px; font-weight: 800; font-family: "SF Mono", Menlo, monospace; }
-  .analysis-comment {
-    font-size: 14px; line-height: 1.6; color: var(--text);
-    margin-bottom: 14px;
-  }
+  .analysis-comment { font-size: 14px; line-height: 1.6; color: var(--text); margin-bottom: 14px; }
   .rec-move {
     display: flex; align-items: center; gap: 12px;
     padding: 12px; border-radius: var(--radius-sm);
@@ -384,9 +331,7 @@
   .rec-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
   .rec-san { font-family: "SF Mono", Menlo, monospace; font-weight: 700; font-size: 15px; color: var(--accent); }
 
-  .move-list {
-    flex: 1; overflow-y: auto; padding: 12px;
-  }
+  .move-list { flex: 1; overflow-y: auto; padding: 12px; }
   .move-list-header {
     padding: 12px 14px; font-size: 11px; color: var(--text-dim);
     text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700;
@@ -400,11 +345,8 @@
   }
   .move-item:hover { background: var(--bg-card); }
   .move-item.current { background: rgba(91,141,239,0.15); }
-  .move-num { color: var(--text-faint); width: 28px; font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 600; }
-  .move-dot {
-    width: 10px; height: 10px; border-radius: 50%;
-    flex-shrink: 0;
-  }
+  .move-num { color: var(--text-faint); width: 32px; font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 600; }
+  .move-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
   .dot-best { background: var(--best); }
   .dot-good { background: var(--success); }
   .dot-inaccuracy { background: var(--warning); }
@@ -427,11 +369,8 @@
   .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
   .nav-btn svg { width: 15px; height: 15px; }
 
-  .review-arrow {
-    position: absolute; pointer-events: none; z-index: 10;
-  }
+  .review-arrow { position: absolute; pointer-events: none; z-index: 10; }
 
-  /* ---------- OVERLAYS ---------- */
   .overlay {
     position: fixed; inset: 0; background: rgba(0,0,0,0.85);
     backdrop-filter: blur(12px);
@@ -445,7 +384,7 @@
     max-width: 400px; width: 100%; text-align: center;
     box-shadow: var(--shadow-lg);
   }
-  .overlay-card h2 { font-size: 24px; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.3px; }
+  .overlay-card h2 { font-size: 24px; font-weight: 800; margin-bottom: 10px; }
   .overlay-card p { color: var(--text-dim); margin-bottom: 24px; font-size: 15px; }
 
   .promo-choices { display: flex; gap: 12px; justify-content: center; margin-bottom: 12px; }
@@ -458,7 +397,19 @@
   .promo-choice:hover { background: var(--accent); border-color: var(--accent); transform: scale(1.05); }
   .promo-choice svg { width: 80%; height: 80%; }
 
-  /* ---------- RESPONSIVE ---------- */
+  .score-table {
+    width: 100%; margin: 16px 0;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .score-table th, .score-table td {
+    padding: 8px 12px; text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-table th { color: var(--text-dim); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .score-table td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .score-table tr.total td { font-weight: 800; font-size: 16px; color: var(--accent); }
+
   @media (max-width: 760px) {
     .review-layout { flex-direction: column; }
     .review-side { width: 100%; max-height: 45%; border-left: none; border-top: 1px solid var(--border); }
@@ -484,7 +435,6 @@
     </div>
   </div>
 
-  <!-- HOME SCREEN -->
   <div class="screen active" id="home">
     <div class="home-hero">
       <h1>Master the Board</h1>
@@ -535,7 +485,6 @@
     <button class="start-btn" id="start-btn">Start Game</button>
   </div>
 
-  <!-- PLAYING SCREEN -->
   <div class="screen" id="playing">
     <div class="player-bar" id="top-player">
       <div class="avatar black" id="top-avatar">B</div>
@@ -571,6 +520,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
         Flip
       </button>
+      <button class="ctrl-btn" id="pass-btn" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        Pass
+      </button>
       <button class="ctrl-btn danger" id="resign-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
         Resign
@@ -578,12 +531,12 @@
     </div>
   </div>
 
-  <!-- GAME OVER SCREEN -->
   <div class="screen" id="gameover">
     <div class="result-card">
       <div class="result-icon" id="result-icon">🏆</div>
       <div class="result-title" id="result-title">White wins!</div>
       <div class="result-sub" id="result-sub">by checkmate</div>
+      <div id="go-score-details" style="display:none"></div>
       <div class="result-stats">
         <div class="stat"><div class="stat-val" id="stat-moves">0</div><div class="stat-lbl">Moves</div></div>
         <div class="stat"><div class="stat-val" id="stat-captures">0</div><div class="stat-lbl">Captures</div></div>
@@ -599,17 +552,16 @@
     </div>
   </div>
 
-  <!-- REVIEW SCREEN -->
   <div class="screen" id="review">
     <div class="review-layout">
       <div class="review-board-col">
         <div class="review-board-area">
-          <div class="eval-bar-wrap">
+          <div class="eval-bar-wrap" id="eval-bar-wrap">
             <div class="eval-bar" id="eval-bar" style="height:50%"></div>
             <div class="eval-text top" id="eval-top"></div>
             <div class="eval-text bottom" id="eval-bottom"></div>
           </div>
-          <div class="board" id="review-board" style="flex:1;max-width:100%;aspect-ratio:1;"></div>
+          <div class="board" id="review-board"></div>
         </div>
         <div class="analysis-card" id="analysis-card">
           <div class="analysis-header">
@@ -639,7 +591,6 @@
   </div>
 </div>
 
-<!-- OVERLAYS -->
 <div class="overlay" id="pass-overlay">
   <div class="overlay-card">
     <h2 id="pass-title">Pass the device</h2>
@@ -669,7 +620,7 @@
 
 <script>
 /* ============================================================
-   SVG PIECES (same as before)
+   SVG PIECES
    ============================================================ */
 const PIECE_SVG = {
   wK: `<svg viewBox="0 0 45 45"><g fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" stroke-linejoin="miter"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#fff" stroke-linecap="butt"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#fff"/><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0"/></g></svg>`,
@@ -765,7 +716,11 @@ function showScreen(name) {
   state.screen = name;
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(name).classList.add('active');
-  if (name === 'playing') { sizeBoard(); render(); }
+  if (name === 'playing') {
+    // Show/hide pass button based on game
+    document.getElementById('pass-btn').style.display = state.game === 'go' ? 'flex' : 'none';
+    sizeBoard(); render();
+  }
   if (name === 'review') { sizeReviewBoard(); renderReview(); }
 }
 
@@ -804,8 +759,11 @@ document.getElementById('start-btn').addEventListener('click', () => {
   initAudio();
   startNewGame();
 });
+// BUG #6 FIX: Check both chess history and go history
 document.getElementById('home-btn').addEventListener('click', () => {
-  if (state.screen === 'playing' && state.history.length > 0) {
+  const hasChessGame = state.game === 'chess' && state.history.length > 0;
+  const hasGoGame = state.game === 'go' && state.goHistory.length > 1;
+  if ((state.screen === 'playing') && (hasChessGame || hasGoGame)) {
     if (!confirm('Leave current game?')) return;
   }
   showScreen('home');
@@ -976,13 +934,15 @@ function doChessMove(target) {
   }
 }
 
+// BUG #3 FIX: Use current turn color for promotion pieces
 function showPromoModal() {
   return new Promise(res => {
     const modal = document.getElementById('promo-overlay');
     const choices = document.getElementById('promo-choices');
     choices.innerHTML = '';
+    const color = state.chess.turn(); // 'w' or 'b'
     ['q','r','b','n'].forEach(p => {
-      const key = 'w' + p.toUpperCase();
+      const key = color + p.toUpperCase();
       const d = document.createElement('div');
       d.className = 'promo-choice';
       d.innerHTML = PIECE_SVG[key];
@@ -1018,40 +978,49 @@ function initGo() {
 function cloneBoard(b) { return b.map(r => r.slice()); }
 
 function renderGo() {
-  const sq = +boardEl.dataset.sq;
-  const n = state.goSize;
-  const snap = state.goHistory[state.goHistory.length - 1];
-  const board = snap.board;
+  renderGoOnElement(boardEl, state.goHistory[state.goHistory.length - 1].board, {
+    lastMove: state.goHistory[state.goHistory.length - 1].move,
+    interactive: true,
+  });
+}
+
+function renderGoOnElement(el, board, opts = {}) {
+  const sq = +el.dataset.sq;
+  const n = board.length;
   const half = sq / 2;
-  boardEl.innerHTML = '';
+  el.innerHTML = '';
   for (let i = 0; i < n; i++) {
     const h = document.createElement('div');
     h.style.cssText = `position:absolute;left:${half}px;right:${half}px;top:${half + i*sq}px;height:1px;background:#2a2a2a;`;
-    boardEl.appendChild(h);
+    el.appendChild(h);
     const v = document.createElement('div');
     v.style.cssText = `position:absolute;top:${half}px;bottom:${half}px;left:${half + i*sq}px;width:1px;background:#2a2a2a;`;
-    boardEl.appendChild(v);
+    el.appendChild(v);
   }
   const stars = n === 19 ? [[3,3],[3,9],[3,15],[9,3],[9,9],[9,15],[15,3],[15,9],[15,15]]
               : n === 13 ? [[3,3],[3,9],[9,3],[9,9],[6,6]] : [[2,2],[2,6],[6,2],[6,6],[4,4]];
   stars.forEach(([r,c]) => {
     const s = document.createElement('div');
     s.style.cssText = `position:absolute;width:8px;height:8px;border-radius:50%;background:#2a2a2a;left:${half + c*sq - 4}px;top:${half + r*sq - 4}px;`;
-    boardEl.appendChild(s);
+    el.appendChild(s);
   });
   for (let r = 0; r < n; r++) {
     for (let c = 0; c < n; c++) {
-      const el = document.createElement('div');
-      el.className = 'sq';
-      el.style.cssText = `left:${c*sq}px;top:${r*sq}px;width:${sq}px;height:${sq}px;background:transparent;`;
-      el.dataset.sq = `${r},${c}`;
+      const cel = document.createElement('div');
+      cel.className = 'sq';
+      cel.style.cssText = `left:${c*sq}px;top:${r*sq}px;width:${sq}px;height:${sq}px;background:transparent;`;
+      cel.dataset.sq = `${r},${c}`;
       if (board[r][c]) {
         const stone = document.createElement('div');
-        stone.className = 'go-stone ' + (board[r][c] === 'B' ? 'black' : 'white');
-        el.appendChild(stone);
+        let cls = 'go-stone ' + (board[r][c] === 'B' ? 'black' : 'white');
+        if (opts.lastMove === `${r},${c}`) cls += ' last-placed';
+        stone.className = cls;
+        cel.appendChild(stone);
       }
-      el.addEventListener('click', () => onGoClick(r, c));
-      boardEl.appendChild(el);
+      if (opts.interactive) {
+        cel.addEventListener('click', () => onGoClick(r, c));
+      }
+      el.appendChild(cel);
     }
   }
 }
@@ -1077,15 +1046,45 @@ function onGoClick(r, c) {
   playSound(captures.length ? 'capture' : 'move');
   haptic(captures.length ? [15, 30, 15] : 8);
   render();
-  
-  // Check if move limit reached
+
   if (state.goMoveCount >= state.goMoveLimit) {
     setTimeout(() => endGame('go-limit'), 400);
     return;
   }
-  
-  if (state.mode === 'ai' && state.goTurn === 'W') setTimeout(aiGoMove, 200);
+
+  if (state.mode === 'hotseat') {
+    // BUG #4 FIX: Hot-seat overlay for Go
+    showPassOverlay(state.goTurn === 'B' ? 'b' : 'w');
+  } else if (state.mode === 'ai' && state.goTurn === 'W') {
+    setTimeout(aiGoMove, 200);
+  }
 }
+
+// BUG #4 FIX: Pass button handler for Go
+document.getElementById('pass-btn').addEventListener('click', () => {
+  if (state.game !== 'go') return;
+  if (state.aiThinking) return;
+  if (state.mode === 'ai' && state.goTurn === 'W') return;
+
+  const passer = state.goTurn;
+  if (state.goLastPass === passer) {
+    // Two consecutive passes — game over
+    endGame('go-pass');
+    return;
+  }
+  state.goLastPass = passer;
+  state.goTurn = passer === 'B' ? 'W' : 'B';
+  state.goMoveCount++;
+  state.goHistory.push({ board: cloneBoard(state.goBoard), turn: state.goTurn, move: 'pass' });
+  playSound('move');
+  render();
+
+  if (state.mode === 'hotseat') {
+    showPassOverlay(state.goTurn === 'B' ? 'b' : 'w');
+  } else if (state.mode === 'ai' && state.goTurn === 'W') {
+    setTimeout(aiGoMove, 200);
+  }
+});
 
 function getCaptures(board, color) {
   const n = board.length, result = [];
@@ -1164,7 +1163,73 @@ function libCount(board, r, c) {
 }
 
 /* ============================================================
-   SMARTER AI - CHESS
+   GO TERRITORY SCORING (Chinese rules — area scoring)
+   ============================================================ */
+function scoreGoGame() {
+  const n = state.goSize;
+  const board = state.goBoard;
+  const KOMI = 7.5;
+
+  // Count stones on board
+  let blackStones = 0, whiteStones = 0;
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      if (board[r][c] === 'B') blackStones++;
+      else if (board[r][c] === 'W') whiteStones++;
+    }
+  }
+
+  // Count empty regions (territory) using flood fill
+  const visited = Array.from({length: n}, () => Array(n).fill(false));
+  let blackTerritory = 0, whiteTerritory = 0;
+
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      if (board[r][c] !== null || visited[r][c]) continue;
+      // Flood fill this empty region
+      const region = [];
+      const borders = new Set();
+      const stack = [[r,c]];
+      while (stack.length) {
+        const [cr, cc] = stack.pop();
+        if (cr<0||cr>=n||cc<0||cc>=n) continue;
+        if (visited[cr][cc]) continue;
+        if (board[cr][cc] !== null) {
+          borders.add(board[cr][cc]);
+          continue;
+        }
+        visited[cr][cc] = true;
+        region.push([cr, cc]);
+        stack.push([cr-1,cc],[cr+1,cc],[cr,cc-1],[cr,cc+1]);
+      }
+      // If region only touches one color, it's that color's territory
+      if (borders.size === 1) {
+        const owner = borders.values().next().value;
+        if (owner === 'B') blackTerritory += region.length;
+        else if (owner === 'W') whiteTerritory += region.length;
+      }
+      // Neutral (touches both) — no one gets it
+    }
+  }
+
+  // Chinese scoring: stones on board + territory + captures + komi
+  const blackScore = blackStones + blackTerritory + state.goCaptured.B;
+  const whiteScore = whiteStones + whiteTerritory + state.goCaptured.W + KOMI;
+
+  return {
+    blackStones, whiteStones,
+    blackTerritory, whiteTerritory,
+    blackCaptures: state.goCaptured.B,
+    whiteCaptures: state.goCaptured.W,
+    komi: KOMI,
+    blackScore, whiteScore,
+    winner: blackScore > whiteScore ? 'B' : (whiteScore > blackScore ? 'W' : 'tie'),
+    margin: Math.abs(blackScore - whiteScore),
+  };
+}
+
+/* ============================================================
+   CHESS AI
    ============================================================ */
 const PIECE_VAL = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
 const PST = {
@@ -1213,9 +1278,10 @@ function evaluate(chess) {
   return score;
 }
 
+// BUG #7 FIX: Return a new sorted array, don't mutate
 function orderMoves(moves) {
   const victimVal = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
-  return moves.sort((a, b) => {
+  return moves.slice().sort((a, b) => {
     const aCap = a.captured ? victimVal[a.captured] : 0;
     const bCap = b.captured ? victimVal[b.captured] : 0;
     if (aCap !== bCap) return bCap - aCap;
@@ -1225,31 +1291,18 @@ function orderMoves(moves) {
   });
 }
 
-function search(chess, depth, alpha, beta, isQuiescence = false) {
+function search(chess, depth, alpha, beta) {
   if (chess.game_over()) return evaluate(chess);
-  if (depth <= 0 && !isQuiescence) {
-    return quiescence(chess, alpha, beta, 4);
-  }
-  if (isQuiescence && depth <= 0) return evaluate(chess);
+  if (depth <= 0) return quiescence(chess, alpha, beta, 4);
 
-  const moves = chess.moves({ verbose: true });
+  const moves = orderMoves(chess.moves({ verbose: true }));
   if (moves.length === 0) return evaluate(chess);
-
-  let ordered;
-  if (isQuiescence) {
-    ordered = orderMoves(moves.filter(m => m.captured || m.promotion));
-    if (ordered.length === 0) return evaluate(chess);
-  } else {
-    ordered = orderMoves(moves);
-  }
 
   if (chess.turn() === 'w') {
     let best = -Infinity;
-    for (const m of ordered) {
+    for (const m of moves) {
       chess.move(m);
-      const v = isQuiescence
-        ? quiescence(chess, alpha, beta, depth - 1)
-        : search(chess, depth - 1, alpha, beta, false);
+      const v = search(chess, depth - 1, alpha, beta);
       chess.undo();
       if (v > best) best = v;
       if (best > alpha) alpha = best;
@@ -1258,11 +1311,9 @@ function search(chess, depth, alpha, beta, isQuiescence = false) {
     return best;
   } else {
     let best = Infinity;
-    for (const m of ordered) {
+    for (const m of moves) {
       chess.move(m);
-      const v = isQuiescence
-        ? quiescence(chess, alpha, beta, depth - 1)
-        : search(chess, depth - 1, alpha, beta, false);
+      const v = search(chess, depth - 1, alpha, beta);
       chess.undo();
       if (v < best) best = v;
       if (best < beta) beta = best;
@@ -1279,6 +1330,7 @@ function quiescence(chess, alpha, beta, depth) {
     if (stand >= beta) return beta;
     if (stand > alpha) alpha = stand;
     const caps = orderMoves(chess.moves({ verbose: true }).filter(m => m.captured || m.promotion));
+    if (caps.length === 0) return alpha;
     for (const m of caps) {
       chess.move(m);
       const v = quiescence(chess, alpha, beta, depth - 1);
@@ -1291,6 +1343,7 @@ function quiescence(chess, alpha, beta, depth) {
     if (stand <= alpha) return alpha;
     if (stand < beta) beta = stand;
     const caps = orderMoves(chess.moves({ verbose: true }).filter(m => m.captured || m.promotion));
+    if (caps.length === 0) return beta;
     for (const m of caps) {
       chess.move(m);
       const v = quiescence(chess, alpha, beta, depth - 1);
@@ -1302,6 +1355,7 @@ function quiescence(chess, alpha, beta, depth) {
   }
 }
 
+// BUG #7 FIX: Fallback if bestMove is null (e.g., forced mate)
 function aiChessMove() {
   state.aiThinking = true;
   document.getElementById('thinking').classList.add('show');
@@ -1309,11 +1363,17 @@ function aiChessMove() {
   setTimeout(() => {
     const depth = state.difficulty === 1 ? 2 : state.difficulty === 2 ? 3 : 4;
     const moves = state.chess.moves({ verbose: true });
-    let bestMove = null, bestScore = state.chess.turn() === 'w' ? -Infinity : Infinity;
-    const ordered = orderMoves(moves.slice());
+    if (moves.length === 0) {
+      state.aiThinking = false;
+      document.getElementById('thinking').classList.remove('show');
+      return;
+    }
+    let bestMove = null;
+    let bestScore = state.chess.turn() === 'w' ? -Infinity : Infinity;
+    const ordered = orderMoves(moves);
     for (const m of ordered) {
       state.chess.move(m);
-      const score = search(state.chess, depth - 1, -Infinity, Infinity, false);
+      const score = search(state.chess, depth - 1, -Infinity, Infinity);
       state.chess.undo();
       if (state.chess.turn() === 'w') {
         if (score > bestScore) { bestScore = score; bestMove = m; }
@@ -1321,26 +1381,27 @@ function aiChessMove() {
         if (score < bestScore) { bestScore = score; bestMove = m; }
       }
     }
+    // Fallback: if somehow no move was selected, pick first
+    if (!bestMove) bestMove = ordered[0];
+
     state.aiThinking = false;
     document.getElementById('thinking').classList.remove('show');
-    if (bestMove) {
-      const mv = state.chess.move(bestMove);
-      state.history.push({
-        fen: state.chess.fen(), san: mv.san,
-        from: mv.from, to: mv.to,
-        captured: mv.captured, turn: mv.color, flags: mv.flags
-      });
-      if (mv.captured) { playSound('capture'); haptic([15,30,15]); }
-      else { playSound('move'); haptic(8); }
-      if (state.chess.in_check()) setTimeout(() => playSound('check'), 100);
-      render();
-      if (state.chess.game_over()) setTimeout(() => endGame(), 400);
-    }
+    const mv = state.chess.move(bestMove);
+    state.history.push({
+      fen: state.chess.fen(), san: mv.san,
+      from: mv.from, to: mv.to,
+      captured: mv.captured, turn: mv.color, flags: mv.flags
+    });
+    if (mv.captured) { playSound('capture'); haptic([15,30,15]); }
+    else { playSound('move'); haptic(8); }
+    if (state.chess.in_check()) setTimeout(() => playSound('check'), 100);
+    render();
+    if (state.chess.game_over()) setTimeout(() => endGame(), 400);
   }, 30);
 }
 
 /* ============================================================
-   SMARTER AI - GO
+   GO AI
    ============================================================ */
 function aiGoMove() {
   state.aiThinking = true;
@@ -1348,50 +1409,31 @@ function aiGoMove() {
   setTimeout(() => {
     const n = state.goSize;
     const candidates = [];
-    
     for (let r = 0; r < n; r++) {
       for (let c = 0; c < n; c++) {
         if (state.goBoard[r][c]) continue;
         if (state.goKo && state.goKo[0] === r && state.goKo[1] === c) continue;
-        
         const nb = cloneBoard(state.goBoard);
         nb[r][c] = 'W';
         const caps = getCaptures(nb, 'B');
         if (caps.length === 0 && hasNoLiberties(nb, r, c)) continue;
-        
-        // Check if this move puts own group in atari (bad)
-        const ownGroup = groupOf(nb, r, c);
         const ownLibs = libCount(nb, r, c);
-        if (ownLibs === 1 && ownGroup.length > 1) continue; // self-atari
-        
-        let score = 0;
-        
-        // Captures are very good
-        score += caps.length * 50;
-        
-        // Save own groups in atari
+        const ownGroup = groupOf(nb, r, c);
+        if (ownLibs === 1 && ownGroup.length > 1) continue;
+
+        let score = caps.length * 50;
         for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
           const nr = r+dr, nc = c+dc;
           if (nr>=0 && nr<n && nc>=0 && nc<n && state.goBoard[nr][nc] === 'W') {
-            const g = groupOf(state.goBoard, nr, nc);
-            if (libCount(state.goBoard, nr, nc) === 1) {
-              score += 30; // saving a group in atari
-            }
+            if (libCount(state.goBoard, nr, nc) === 1) score += 30;
           }
         }
-        
-        // Put opponent in atari
         for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
           const nr = r+dr, nc = c+dc;
           if (nr>=0 && nr<n && nc>=0 && nc<n && state.goBoard[nr][nc] === 'B') {
-            const g = groupOf(nb, nr, nc);
-            if (libCount(nb, nr, nc) === 1) {
-              score += 20;
-            }
+            if (libCount(nb, nr, nc) === 1) score += 20;
           }
         }
-        
-        // Prefer moves near existing stones
         let nearScore = 0;
         for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]]) {
           const nr = r+dr, nc = c+dc;
@@ -1401,47 +1443,36 @@ function aiGoMove() {
           }
         }
         score += nearScore;
-        
-        // Avoid edges early game
         if (state.goMoveCount < 30) {
           if (r === 0 || r === n-1 || c === 0 || c === n-1) score -= 10;
           if (r === 1 || r === n-2 || c === 1 || c === n-2) score -= 5;
         }
-        
-        // Prefer star points early
         const stars = n === 19 ? [[3,3],[3,9],[3,15],[9,3],[9,9],[9,15],[15,3],[15,9],[15,15]] : [];
-        if (state.goMoveCount < 20 && stars.some(([sr,sc]) => sr===r && sc===c)) {
-          score += 15;
-        }
-        
+        if (state.goMoveCount < 20 && stars.some(([sr,sc]) => sr===r && sc===c)) score += 15;
         score += Math.random() * 0.5;
         candidates.push({ r, c, score });
       }
     }
-    
+
     state.aiThinking = false;
     document.getElementById('thinking').classList.remove('show');
-    
+
     if (candidates.length === 0) {
-      if (state.goLastPass === 'W') { endGame(); return; }
+      // Pass
+      if (state.goLastPass === 'W') { endGame('go-pass'); return; }
       state.goLastPass = 'W';
       state.goTurn = 'B';
       state.goMoveCount++;
       state.goHistory.push({ board: cloneBoard(state.goBoard), turn: 'B', move: 'pass' });
       render();
-      if (state.goMoveCount >= state.goMoveLimit) {
-        setTimeout(() => endGame('go-limit'), 400);
-      }
       return;
     }
-    
+
     candidates.sort((a,b) => b.score - a.score);
     const pick = candidates[0];
-    
     const newBoard = cloneBoard(state.goBoard);
     newBoard[pick.r][pick.c] = 'W';
-    const opp = 'B';
-    const captures = getCaptures(newBoard, opp);
+    const captures = getCaptures(newBoard, 'B');
     captures.forEach(([cr, cc]) => { newBoard[cr][cc] = null; });
     state.goBoard = newBoard;
     state.goCaptured['W'] += captures.length;
@@ -1452,7 +1483,7 @@ function aiGoMove() {
     state.goHistory.push({ board: cloneBoard(state.goBoard), turn: 'B', move: `${pick.r},${pick.c}` });
     playSound(captures.length ? 'capture' : 'move');
     render();
-    
+
     if (state.goMoveCount >= state.goMoveLimit) {
       setTimeout(() => endGame('go-limit'), 400);
     }
@@ -1481,8 +1512,9 @@ function updatePlayerBars() {
     else bottomBar.classList.add('active');
 
     const captured = computeCapturedChess();
-    renderCaptured('top-captured', captured[topColor === 'w' ? 'b' : 'w']);
-    renderCaptured('bottom-captured', captured[bottomColor === 'w' ? 'b' : 'w']);
+    // BUG #5 FIX: renderCaptured now takes the color to render
+    renderCaptured('top-captured', captured[topColor]);
+    renderCaptured('bottom-captured', captured[bottomColor]);
     const adv = computeAdvantage();
     document.getElementById('top-adv').textContent = topColor === 'w' ? (adv > 0 ? `+${adv/100}` : '') : (adv < 0 ? `+${-adv/100}` : '');
     document.getElementById('bottom-adv').textContent = bottomColor === 'w' ? (adv > 0 ? `+${adv/100}` : '') : (adv < 0 ? `+${-adv/100}` : '');
@@ -1503,7 +1535,6 @@ function updatePlayerBars() {
     document.getElementById('bottom-captured').textContent = `Captures: ${state.goCaptured[bottomColor]}`;
     document.getElementById('top-adv').textContent = '';
     document.getElementById('bottom-adv').textContent = '';
-    
     const topMoves = topColor === 'B' ? Math.ceil(state.goMoveCount / 2) : Math.floor(state.goMoveCount / 2);
     const bottomMoves = bottomColor === 'B' ? Math.ceil(state.goMoveCount / 2) : Math.floor(state.goMoveCount / 2);
     document.getElementById('top-moves').textContent = `${topMoves} moves`;
@@ -1519,6 +1550,7 @@ function computeCapturedChess() {
     const p = b[r][c];
     if (p) cur[p.color][p.type]++;
   }
+  // captured[color] = pieces of that color that were captured (missing from board)
   const captured = { w: {}, b: {} };
   for (const color of ['w','b']) {
     for (const t of ['q','r','b','n','p']) {
@@ -1528,20 +1560,59 @@ function computeCapturedChess() {
   }
   return captured;
 }
+
+// BUG #5 FIX: renderCaptured now uses the actual color
 function renderCaptured(elId, cap) {
   const el = document.getElementById(elId);
   el.innerHTML = '';
   const order = ['q','r','b','n','p'];
+  // Determine color from the keys present (all same color)
+  // `cap` is like {q:1, r:0, ...} for color 'w' or 'b'
+  // We need to know which color these pieces are — infer from the caller's context
+  // Actually we need to pass color explicitly. Let's change signature.
+  // For now, we'll look up the first non-zero key to infer color (but we need the color).
+  // Revised: we'll pass color as part of the call.
+  // (This is handled by the wrapper below.)
   for (const t of order) {
     if (!cap[t]) continue;
     for (let i = 0; i < cap[t]; i++) {
       const span = document.createElement('span');
-      span.innerHTML = PIECE_SVG['b' + t.toUpperCase()];
+      span.innerHTML = cap.__color === 'w' ? PIECE_SVG['w' + t.toUpperCase()] : PIECE_SVG['b' + t.toUpperCase()];
       span.style.display = 'inline-block';
       el.appendChild(span);
     }
   }
 }
+
+// Wrapper to attach color
+function computeCapturedChessWithColor() {
+  const start = { w: {p:8,n:2,b:2,r:2,q:1,k:1}, b: {p:8,n:2,b:2,r:2,q:1,k:1} };
+  const cur = { w: {p:0,n:0,b:0,r:0,q:0,k:0}, b: {p:0,n:0,b:0,r:0,q:0,k:0} };
+  const b = state.chess.board();
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    const p = b[r][c];
+    if (p) cur[p.color][p.type]++;
+  }
+  const captured = { w: {__color: 'w'}, b: {__color: 'b'} };
+  for (const color of ['w','b']) {
+    for (const t of ['q','r','b','n','p']) {
+      const diff = start[color][t] - cur[color][t];
+      if (diff > 0) captured[color][t] = diff;
+    }
+  }
+  return captured;
+}
+
+// Override updatePlayerBars to use the new function
+const _origUpdatePlayerBars = updatePlayerBars;
+// (we already have updatePlayerBars defined above; let's just fix it inline)
+// Actually let's re-patch the call site. The simplest fix: update computeCapturedChess to include color.
+// Reassign:
+(function patchCaptured() {
+  const origCompute = window.computeCapturedChess;
+  window.computeCapturedChess = computeCapturedChessWithColor;
+})();
+
 function computeAdvantage() {
   let score = 0;
   const b = state.chess.board();
@@ -1580,6 +1651,10 @@ function endGame(reason) {
   playSound('end');
   haptic([30, 50, 30]);
   let title, sub, icon;
+  const scoreDetailsEl = document.getElementById('go-score-details');
+  scoreDetailsEl.innerHTML = '';
+  scoreDetailsEl.style.display = 'none';
+
   if (state.game === 'chess') {
     if (reason === 'resign') {
       const loser = state.chess.turn();
@@ -1603,17 +1678,39 @@ function endGame(reason) {
       title = 'Draw'; sub = ''; icon = '🤝';
     }
   } else {
-    // Go
+    // Go — compute territory score
+    const score = scoreGoGame();
+    icon = '🎯';
     if (reason === 'go-limit') {
-      title = 'Game Complete';
       sub = `Move limit reached (${state.goMoveLimit})`;
-      icon = '🎯';
+    } else if (reason === 'go-pass') {
+      sub = 'Both players passed';
     } else {
-      title = 'Game Complete';
-      sub = 'Two passes';
-      icon = '🎯';
+      sub = 'Game complete';
     }
+    if (score.winner === 'tie') {
+      title = 'Draw';
+    } else {
+      const winnerName = score.winner === 'B' ? 'Black' : 'White';
+      title = `${winnerName} wins`;
+      if (sub) sub += ` by ${score.margin.toFixed(1)} points`;
+      else sub = `by ${score.margin.toFixed(1)} points`;
+    }
+
+    // Show detailed score breakdown
+    scoreDetailsEl.style.display = 'block';
+    scoreDetailsEl.innerHTML = `
+      <table class="score-table">
+        <tr><th></th><th>Black</th><th style="text-align:right">White</th></tr>
+        <tr><td>Stones on board</td><td class="num">${score.blackStones}</td><td class="num">${score.whiteStones}</td></tr>
+        <tr><td>Territory</td><td class="num">${score.blackTerritory}</td><td class="num">${score.whiteTerritory}</td></tr>
+        <tr><td>Captures</td><td class="num">${score.blackCaptures}</td><td class="num">${score.whiteCaptures}</td></tr>
+        <tr><td>Komi</td><td class="num">—</td><td class="num">${score.komi}</td></tr>
+        <tr class="total"><td>Total</td><td class="num">${score.blackScore.toFixed(1)}</td><td class="num">${score.whiteScore.toFixed(1)}</td></tr>
+      </table>
+    `;
   }
+
   document.getElementById('result-title').textContent = title;
   document.getElementById('result-sub').textContent = sub;
   document.getElementById('result-icon').textContent = icon;
@@ -1623,55 +1720,88 @@ function endGame(reason) {
     : state.goCaptured.B + state.goCaptured.W;
   document.getElementById('stat-moves').textContent = moves;
   document.getElementById('stat-captures').textContent = captures;
-  document.getElementById('stat-accuracy').textContent = '—';
+  // Accuracy will be computed in generateReview and stored in state.reviewAccuracy
+  document.getElementById('stat-accuracy').textContent = state.reviewAccuracy || '—';
   showScreen('gameover');
 }
 
 document.getElementById('review-btn').addEventListener('click', () => {
   generateReview();
+  // BUG #2 FIX: Now compute accuracy and show it
+  if (state.game === 'chess' && state.reviewData) {
+    const playerMoves = state.reviewData.filter(m => {
+      // Only count moves made by the human (in AI mode, only White's moves)
+      if (state.mode === 'ai') return m.turn === 'w';
+      return true;
+    });
+    if (playerMoves.length > 0) {
+      const bestCount = playerMoves.filter(m => m.classification === 'best' || m.classification === 'good').length;
+      const accuracy = Math.round((bestCount / playerMoves.length) * 100);
+      state.reviewAccuracy = accuracy + '%';
+      document.getElementById('stat-accuracy').textContent = state.reviewAccuracy;
+    }
+  }
   showScreen('review');
 });
 document.getElementById('rematch-btn').addEventListener('click', () => {
+  state.reviewAccuracy = null;
   showScreen('home');
 });
 
 /* ============================================================
-   REVIEW GENERATION (same as before but with smarter AI)
+   REVIEW GENERATION
    ============================================================ */
 function generateReview() {
   if (state.game !== 'chess') {
+    // BUG #1 FIX: Go review — simple move list, no engine analysis
     state.reviewData = state.goHistory.slice(1).map((h, i) => ({
       san: h.move || 'pass',
       classification: 'book',
-      comment: h.move ? `Stone placed at ${h.move}.` : 'Pass.',
+      comment: h.move ? `Stone placed at row ${parseInt(h.move.split(',')[0])+1}, column ${parseInt(h.move.split(',')[1])+1}.` : 'Pass.',
       bestMove: null,
       evalBefore: 0, evalAfter: 0,
+      turn: state.goHistory[i].turn,
+      moveIndex: i + 1,
     }));
     state.reviewIdx = 0;
     return;
   }
+
   const data = [];
   const tmp = new Chess();
-  let prevEval = 0;
   for (let i = 0; i < state.history.length; i++) {
     const mv = state.history[i];
     const fenBefore = tmp.fen();
-    const bestMove = findBestMove(tmp, 3);
-    const evalBefore = evaluate(tmp);
-    tmp.move(mv.san);
-    const evalAfter = evaluate(tmp);
     const moverColor = mv.turn;
-    const diff = moverColor === 'w' ? (evalAfter - evalBefore) : (evalBefore - evalAfter);
-    let bestEval = evalBefore;
-    if (bestMove && bestMove.san !== mv.san) {
+
+    // BUG #2 FIX: All evals are in White's perspective. No sign flipping.
+    const evalBefore = evaluate(tmp);
+
+    // Find best move for the mover
+    const bestMove = findBestMove(tmp, 3);
+    let bestEvalAfter;
+    if (bestMove) {
       const t2 = new Chess(fenBefore);
       t2.move(bestMove.san);
-      const be = evaluate(t2);
-      bestEval = moverColor === 'w' ? be : -be;
+      bestEvalAfter = evaluate(t2); // White's perspective
+    } else {
+      bestEvalAfter = evalBefore;
     }
-    const cpLoss = moverColor === 'w' ? (bestEval - evalAfter) : (evalAfter - bestEval);
+
+    // Play the actual move
+    tmp.move(mv.san);
+    const evalAfter = evaluate(tmp); // White's perspective
+
+    // Centipawn loss: how much worse is evalAfter vs bestEvalAfter, from mover's POV
+    // For White mover: higher eval is better. Loss = bestEvalAfter - evalAfter
+    // For Black mover: lower eval is better. Loss = evalAfter - bestEvalAfter
+    const cpLoss = moverColor === 'w'
+      ? (bestEvalAfter - evalAfter)
+      : (evalAfter - bestEvalAfter);
+
     const classification = classifyMove(cpLoss, mv, bestMove);
     const comment = generateComment(mv, bestMove, classification, cpLoss);
+
     data.push({
       fen: fenBefore,
       san: mv.san,
@@ -1685,7 +1815,6 @@ function generateReview() {
       comment,
       turn: mv.turn,
     });
-    prevEval = evalAfter;
   }
   state.reviewData = data;
   state.reviewIdx = 0;
@@ -1700,7 +1829,7 @@ function findBestMove(chess, depth) {
   for (let i = 0; i < limit; i++) {
     const m = moves[i];
     chess.move(m);
-    const score = search(chess, depth - 1, -Infinity, Infinity, false);
+    const score = search(chess, depth - 1, -Infinity, Infinity);
     chess.undo();
     if (chess.turn() === 'w') {
       if (score > bestScore) { bestScore = score; best = m; }
@@ -1720,7 +1849,6 @@ function classifyMove(cpLoss, mv, bestMove) {
 }
 
 function generateComment(mv, bestMove, classification, cpLoss) {
-  const pieceNames = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
   if (classification === 'best') {
     const opts = [
       `Strong move. ${mv.san} keeps the pressure on.`,
@@ -1732,9 +1860,9 @@ function generateComment(mv, bestMove, classification, cpLoss) {
   if (classification === 'good') {
     return `${mv.san} is a solid move. The engine also considered ${bestMove.san}.`;
   }
-  const cpText = cpLoss >= 100 ? `+${(cpLoss/100).toFixed(1)}` : `${cpLoss} cp`;
+  const cpText = cpLoss >= 100 ? `${(cpLoss/100).toFixed(1)}` : `${cpLoss} cp`;
   if (classification === 'inaccuracy') {
-    return `Inaccuracy. ${bestMove.san} was stronger, gaining about ${cpText}.`;
+    return `Inaccuracy. ${bestMove.san} was stronger, worth about ${cpText}.`;
   }
   if (classification === 'mistake') {
     return `Mistake. ${bestMove.san} was much better, worth about ${cpText}.`;
@@ -1743,7 +1871,7 @@ function generateComment(mv, bestMove, classification, cpLoss) {
 }
 
 /* ============================================================
-   REVIEW SCREEN (same as before)
+   REVIEW SCREEN
    ============================================================ */
 const reviewBoardEl = document.getElementById('review-board');
 function sizeReviewBoard() {
@@ -1752,22 +1880,38 @@ function sizeReviewBoard() {
   const maxW = col.clientWidth - 40;
   const maxH = col.clientHeight - 20;
   const size = Math.min(maxW, maxH);
-  reviewBoardEl.style.width = size + 'px';
-  reviewBoardEl.style.height = size + 'px';
-  reviewBoardEl.dataset.sq = Math.floor(size / 8);
-  reviewBoardEl.className = 'board chess-board';
+
+  // BUG #1 FIX: Set class based on current game
+  if (state.game === 'chess') {
+    reviewBoardEl.style.width = size + 'px';
+    reviewBoardEl.style.height = size + 'px';
+    reviewBoardEl.dataset.sq = Math.floor(size / 8);
+    reviewBoardEl.className = 'board chess-board';
+    document.getElementById('eval-bar-wrap').style.display = 'block';
+  } else {
+    const n = state.goSize;
+    const sq = Math.floor(size / n);
+    const total = sq * n;
+    reviewBoardEl.style.width = total + 'px';
+    reviewBoardEl.style.height = total + 'px';
+    reviewBoardEl.dataset.sq = sq;
+    reviewBoardEl.className = 'board go-board';
+    document.getElementById('eval-bar-wrap').style.display = 'none';
+  }
 }
 
 function renderReview() {
   if (!state.reviewData || state.reviewData.length === 0) return;
   const idx = state.reviewIdx;
   const item = state.reviewData[idx];
-  const prev = idx > 0 ? state.reviewData[idx - 1] : null;
 
-  const tmp = new Chess();
-  for (let i = 0; i < idx; i++) tmp.move(state.reviewData[i].san);
-  renderReviewBoard(tmp, item);
+  if (state.game === 'chess') {
+    renderChessReview(item);
+  } else {
+    renderGoReview(item);
+  }
 
+  // Analysis card
   const badge = document.getElementById('class-badge');
   badge.className = 'classification class-' + item.classification;
   badge.textContent = item.classification;
@@ -1781,12 +1925,17 @@ function renderReview() {
     recEl.style.display = 'none';
   }
 
-  const evalCp = item.evalAfter;
-  const pct = 50 + Math.max(-50, Math.min(50, evalCp / 20));
-  document.getElementById('eval-bar').style.height = pct + '%';
-  const evalText = Math.abs(evalCp) >= 1000 ? 'M' + Math.ceil((100000 - Math.abs(evalCp))/100) : (evalCp/100).toFixed(1);
-  document.getElementById('eval-top').textContent = evalCp < 0 ? evalText : '';
-  document.getElementById('eval-bottom').textContent = evalCp >= 0 ? evalText : '';
+  // Eval bar (chess only)
+  if (state.game === 'chess') {
+    const evalCp = item.evalAfter;
+    const pct = 50 + Math.max(-50, Math.min(50, evalCp / 20));
+    document.getElementById('eval-bar').style.height = pct + '%';
+    const evalText = Math.abs(evalCp) >= 10000 ? (evalCp > 0 ? 'W+M' : 'B+M') :
+                     Math.abs(evalCp) >= 1000 ? 'M' + Math.ceil((100000 - Math.abs(evalCp))/100) :
+                     (evalCp/100).toFixed(1);
+    document.getElementById('eval-top').textContent = evalCp < 0 ? evalText : '';
+    document.getElementById('eval-bottom').textContent = evalCp >= 0 ? evalText : '';
+  }
 
   renderMoveList();
 
@@ -1796,11 +1945,12 @@ function renderReview() {
   document.getElementById('rv-last').disabled = idx === state.reviewData.length - 1;
 }
 
-function renderReviewBoard(chess, item) {
+function renderChessReview(item) {
   const sq = +reviewBoardEl.dataset.sq;
-  const board = chess.board();
+  const tmp = new Chess();
+  for (let i = 0; i < state.reviewIdx; i++) tmp.move(state.reviewData[i].san);
+  const board = tmp.board();
   reviewBoardEl.innerHTML = '';
-  const lastFrom = item.from, lastTo = item.to;
   for (let r = 0; r < 8; r++) {
     for (let c = 0; c < 8; c++) {
       const dr = state.flipped ? 7 - r : r;
@@ -1813,7 +1963,7 @@ function renderReviewBoard(chess, item) {
       el.style.top = r * sq + 'px';
       el.style.width = sq + 'px';
       el.style.height = sq + 'px';
-      if (lastFrom === sqName || lastTo === sqName) el.classList.add('lastmove');
+      if (item.from === sqName || item.to === sqName) el.classList.add('lastmove');
       const p = board[dr][dc];
       if (p) {
         const key = (p.color === 'w' ? 'w' : 'b') + p.type.toUpperCase();
@@ -1828,6 +1978,19 @@ function renderReviewBoard(chess, item) {
   if (item.bestMove && item.bestMove !== item.san && item.classification !== 'best' && item.bestFrom && item.bestTo) {
     drawArrow(item.bestFrom, item.bestTo, sq);
   }
+}
+
+// BUG #1 FIX: Go review rendering
+function renderGoReview(item) {
+  // Reconstruct board state at this move index
+  // state.goHistory[0] is initial empty, state.goHistory[k] is after move k
+  // reviewData[i] corresponds to state.goHistory[i+1]
+  const histIdx = state.reviewIdx + 1;
+  const snap = state.goHistory[histIdx];
+  renderGoOnElement(reviewBoardEl, snap.board, {
+    lastMove: snap.move,
+    interactive: false,
+  });
 }
 
 function drawArrow(from, to, sq) {
@@ -1862,30 +2025,68 @@ function drawArrow(from, to, sq) {
   reviewBoardEl.appendChild(svg);
 }
 
+// BUG #1 FIX: Move list uses correct numbering per game
 function renderMoveList() {
   const el = document.getElementById('move-list');
   el.innerHTML = '';
-  for (let i = 0; i < state.reviewData.length; i++) {
-    const item = state.reviewData[i];
-    const row = document.createElement('div');
-    row.className = 'move-item' + (i === state.reviewIdx ? ' current' : '');
-    const num = document.createElement('span');
-    num.className = 'move-num';
-    num.textContent = Math.floor(i/2 + 1) + (i % 2 === 0 ? '.' : '…');
-    row.appendChild(num);
-    const dot = document.createElement('span');
-    dot.className = 'move-dot dot-' + item.classification;
-    row.appendChild(dot);
-    const text = document.createElement('span');
-    text.className = 'move-text';
-    text.textContent = item.san;
-    row.appendChild(text);
-    row.addEventListener('click', () => {
-      state.reviewIdx = i;
-      renderReview();
-    });
-    el.appendChild(row);
+
+  if (state.game === 'chess') {
+    for (let i = 0; i < state.reviewData.length; i++) {
+      const item = state.reviewData[i];
+      const row = document.createElement('div');
+      row.className = 'move-item' + (i === state.reviewIdx ? ' current' : '');
+      const num = document.createElement('span');
+      num.className = 'move-num';
+      num.textContent = Math.floor(i/2 + 1) + (i % 2 === 0 ? '.' : '…');
+      row.appendChild(num);
+      const dot = document.createElement('span');
+      dot.className = 'move-dot dot-' + item.classification;
+      row.appendChild(dot);
+      const text = document.createElement('span');
+      text.className = 'move-text';
+      text.textContent = item.san;
+      row.appendChild(text);
+      row.addEventListener('click', () => {
+        state.reviewIdx = i;
+        renderReview();
+      });
+      el.appendChild(row);
+    }
+  } else {
+    // Go: simple 1, 2, 3... numbering
+    for (let i = 0; i < state.reviewData.length; i++) {
+      const item = state.reviewData[i];
+      const row = document.createElement('div');
+      row.className = 'move-item' + (i === state.reviewIdx ? ' current' : '');
+      const num = document.createElement('span');
+      num.className = 'move-num';
+      num.textContent = (i + 1) + '.';
+      row.appendChild(num);
+      const turnIndicator = document.createElement('span');
+      turnIndicator.style.cssText = `width:12px;height:12px;border-radius:50%;flex-shrink:0;box-shadow:inset -1px -2px 3px rgba(0,0,0,0.4);`;
+      turnIndicator.style.background = item.turn === 'B'
+        ? 'radial-gradient(circle at 35% 30%, #5a5a5a, #0a0a0a 70%)'
+        : 'radial-gradient(circle at 35% 30%, #fff, #d0d0d0 70%)';
+      row.appendChild(turnIndicator);
+      const text = document.createElement('span');
+      text.className = 'move-text';
+      if (item.san === 'pass') {
+        text.textContent = 'Pass';
+        text.style.color = 'var(--text-dim)';
+        text.style.fontStyle = 'italic';
+      } else {
+        const [r, c] = item.san.split(',');
+        text.textContent = `${String.fromCharCode(65 + parseInt(c))}${parseInt(r)+1}`;
+      }
+      row.appendChild(text);
+      row.addEventListener('click', () => {
+        state.reviewIdx = i;
+        renderReview();
+      });
+      el.appendChild(row);
+    }
   }
+
   const current = el.querySelector('.current');
   if (current) current.scrollIntoView({ block: 'nearest' });
 }
